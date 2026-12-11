@@ -1,0 +1,186 @@
+/* VisaPanda design tokens. Mirror of DESIGN.md / design.json (The Seal).
+   Colours, type, spacing, radii and motion live here and nowhere else. */
+
+/* ---------- Fonts (self-hosted, SIL OFL 1.1, subset Latin + Cyrillic) ---------- */
+@font-face {
+  font-family: "Unbounded";
+  src: url("../fonts/unbounded-var.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+/* Size-adjusted fallbacks so the swap does not shift layout. */
+@font-face {
+  font-family: "Unbounded Fallback";
+  src: local("Arial");
+  size-adjust: 118%;
+  ascent-override: 84%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 98%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* ---------- Colour ---------- */
+  --ink: #14110F;
+  --ink-soft: #4A4239;
+  --ink-mute: #6B6157;
+  --ink-raised: #2A2420;
+  --paper: #F4EDE0;
+  --paper-light: #FBF8F1;
+  --paper-deep: #E9DFCC;
+  --paper-mute: #B5ADA2;
+  --line: #CBBFA9;
+  --seal-red: #C93119;
+  --seal-red-deep: #B02A14;
+  --seal-red-bright: #F0634A;
+  --ink-blue: #1F4FD8;
+  --ink-blue-light: #8DB0FF;
+  --jade: #18774D;
+  --jade-light: #4CC287;
+  --bamboo-gold: #D9A93A;
+  --robe-blue: #16337F;
+  --guilloche-red: #E5C4B5;
+  --guilloche-blue: #C9D3EF;
+
+  /* ---------- Type families ---------- */
+  --font-display: "Unbounded", "Unbounded Fallback", "Manrope", system-ui, sans-serif;
+  --font-text: "Manrope", "Manrope Fallback", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* ---------- Type scale ---------- */
+  --fs-hero: clamp(2.75rem, 1.5rem + 6.1vw, 7rem);
+  --fs-display: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem);
+  --fs-title: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-price: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-button: 1rem;
+  --fs-label: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  --fs-stamp-s: 11px;
+  --fs-stamp-m: 13px;
+  --fs-stamp-l: 15px;
+  --fs-stamp-xl: 18px;
+  --fs-mrz: clamp(0.625rem, 100cqi / 26.4, 1.125rem);
+
+  --lh-hero: 0.98;
+  --lh-display: 1.08;
+  --lh-title: 1.2;
+  --lh-price: 1.1;
+  --lh-lead: 1.5;
+  --lh-body: 1.55;
+  --lh-small: 1.45;
+  --lh-label: 1.3;
+  --lh-mrz: 1.35;
+
+  --ls-hero: -0.02em;
+  --ls-display: -0.01em;
+  --ls-button: 0.01em;
+  --ls-label: 0.08em;
+  --ls-stamp: 0.14em;
+
+  /* ---------- Spacing ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --s-11: 160px;
+
+  --gutter: 16px;
+  --margin: 16px;
+  --container: 1280px;
+  --section-pad: 64px;
+  --measure-body: 66ch;
+  --measure-lead: 44ch;
+  --measure-hero: 12ch;
+
+  /* ---------- Radii ---------- */
+  --r-stamp: 50%;
+  --r-card: 6px;
+  --r-sticker: 8px;
+  --r-button: 6px;
+  --r-input: 4px;
+  --r-chip: 999px;
+
+  /* ---------- Borders ---------- */
+  --b-hairline: 1px solid var(--line);
+  --b-rule: 1.5px solid var(--ink);
+  --b-input: 1.5px solid var(--ink-mute);
+  --b-input-focus: 1.5px solid var(--ink-blue);
+
+  /* ---------- Motion ---------- */
+  --t-micro: 120ms;
+  --t-press: 280ms;
+  --t-ink: 480ms;
+  --t-stagger: 360ms;
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---------- Stamp ---------- */
+  --stamp-s: 72px;
+  --stamp-m: 112px;
+  --stamp-l: 160px;
+  --stamp-xl: 240px;
+  --stamp-opacity: 0.92;
+
+  /* ---------- Components ---------- */
+  --bar-h: 72px;
+  --header-h: 64px;
+  --tap: 44px;
+  --control-h: 48px;
+  --focus-light: 2px solid var(--ink-blue);
+  --focus-dark: 2px solid var(--bamboo-gold);
+  --focus-offset: 3px;
+}
+
+@media (min-width: 360px) {
+  :root { --margin: 20px; }
+}
+@media (min-width: 768px) {
+  :root { --margin: 32px; --gutter: 24px; --section-pad: 96px; }
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; }
+}
+@media (min-width: 1200px) {
+  :root { --margin: 80px; --header-h: 80px; }
+}
+@media (min-width: 1440px) {
+  :root { --section-pad: 128px; }
+}
